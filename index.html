@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UrbanCart - Find your footwear</title>
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="https://placehold.co/32x32/000000/FFFFFF?text=UC" type="image/x-icon">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Custom Styles to apply fonts -->
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+    }
+
+    /* Apply Josefin Sans to specific elements */
+    .font-josefin {
+      font-family: 'Josefin Sans', sans-serif;
+    }
+
+    /* Simple scrollbar for Firefox */
+    .has-scrollbar {
+      scrollbar-width: thin;
+      scrollbar-color: #a0a0a0 #f0f0f0;
+    }
+
+    /* Simple scrollbar for Webkit browsers */
+    .has-scrollbar::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+
+    .has-scrollbar::-webkit-scrollbar-track {
+      background: #f0f0f0;
+      border-radius: 10px;
+    }
+
+    .has-scrollbar::-webkit-scrollbar-thumb {
+      background-color: #a0a0a0;
+      border-radius: 10px;
+      border: 2px solid #f0f0f0;
+    }
+
+    /* Tooltip styles for card actions */
+    .card-action-btn {
+      position: relative;
+    }
+    .card-action-tooltip {
+      position: absolute;
+      top: 50%;
+      right: 100%;
+      transform: translateY(-50%) translateX(-10px);
+      background-color: #000;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 4px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.2s ease;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .card-action-btn:hover .card-action-tooltip {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(-50%) translateX(-15px);
+    }
+  </style>
+</head>
+
+<body id="top" class="text-gray-700">
+
+  <!-- 
+    - #HEADER
+  -->
+  <header class="sticky top-0 z-40 bg-white shadow-md" data-header>
+    <div class="container mx-auto px-4">
+
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Logo -->
+        <a href="#" class="logo text-3xl font-bold text-gray-900 font-josefin">
+          <span class="logo-text">UrbanCart</span>
+        </a>
+
+        <!-- Mobile Nav Toggle -->
+        <button class="md:hidden text-3xl" data-nav-open-btn aria-label="Open Menu">
+          <ion-icon name="menu-outline"></ion-icon>
+        </button>
+
+        <!-- 
+          - Mobile Navbar
+          - Fixed position, moves in from left
+        -->
+        <nav
+          class="fixed top-0 left-0 w-72 h-full bg-white shadow-lg z-50 transform -translate-x-full transition-transform duration-300 ease-in-out md:hidden"
+          data-navbar>
+
+          <div class="flex justify-between items-center p-5 border-b">
+            <a href="#" class="logo text-2xl font-bold text-gray-900 font-josefin">
+              UrbanCart
+            </a>
+
+            <button class="text-3xl" data-nav-close-btn aria-label="Close Menu">
+              <ion-icon name="close-outline"></ion-icon>
+            </button>
+          </div>
+
+          <ul class="flex flex-col p-5 space-y-2">
+            <li class="navbar-item">
+              <a href="#" class="navbar-link block py-2 px-3 rounded hover:bg-gray-100 font-medium">Home</a>
+            </li>
+            <li class="navbar-item">
+              <a href="#" class="navbar-link block py-2 px-3 rounded hover:bg-gray-100 font-medium">About</a>
+            </li>
+            <li class="navbar-item">
+              <a href="#" class="navbar-link block py-2 px-3 rounded hover:bg-gray-100 font-medium">Products</a>
+            </li>
+            <li class="navbar-item">
+              <a href="#" class="navbar-link block py-2 px-3 rounded hover:bg-gray-100 font-medium">Shop</a>
+            </li>
+            <li class="navbar-item">
+              <a href="#" class="navbar-link block py-2 px-3 rounded hover:bg-gray-100 font-medium">Blog</a>
+            </li>
+            <li class="navbar-item">
+              <a href="#" class="navbar-link block py-2 px-3 rounded hover:bg-gray-100 font-medium">Contact</a>
+            </li>
+          </ul>
+
+          <!-- Mobile Nav Actions -->
+          <ul class="p-5 border-t space-y-4">
+            <li>
+              <button class="flex items-center space-x-2 text-gray-600 hover:text-gray-900">
+                <ion-icon name="search-outline" class="text-2xl"></ion-icon>
+                <span>Search</span>
+              </button>
+            </li>
+            <li>
+              <a href="#" class="flex items-center space-x-2 text-gray-600 hover:text-gray-900">
+                <ion-icon name="person-outline" class="text-2xl"></ion-icon>
+                <span>Login / Register</span>
+              </a>
+            </li>
+            <li>
+              <button class="flex items-center space-x-2 text-gray-600 hover:text-gray-900 relative">
+                <ion-icon name="heart-outline" class="text-2xl"></ion-icon>
+                <span>Wishlist</span>
+                <data class="absolute top-0 left-4 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center"
+                  value="5">5</data>
+              </button>
+            </li>
+            <li>
+              <button class="flex items-center space-x-2 text-gray-600 hover:text-gray-900 relative">
+                <ion-icon name="bag-outline" class="text-2xl"></ion-icon>
+                <data class="nav-action-text" value="318.00">Basket: <strong>$318.00</strong></data>
+                <data class="absolute top-0 left-4 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center"
+                  value="4">4</data>
+              </button>
+            </li>
+          </ul>
+
+        </nav>
+
+        <!-- 
+          - Desktop Navbar 
+        -->
+        <nav class="hidden md:flex items-center space-x-6">
+          <ul class="flex space-x-6">
+            <li><a href="#" class="font-medium text-gray-600 hover:text-gray-900">Home</a></li>
+            <li><a href="#" class="font-medium text-gray-600 hover:text-gray-900">About</a></li>
+            <li><a href="#" class="font-medium text-gray-600 hover:text-gray-900">Products</a></li>
+            <li><a href="#" class="font-medium text-gray-600 hover:text-gray-900">Shop</a></li>
+            <li><a href="#" class="font-medium text-gray-600 hover:text-gray-900">Blog</a></li>
+            <li><a href="#" class="font-medium text-gray-600 hover:text-gray-900">Contact</a></li>
+          </ul>
+
+          <ul class="flex items-center space-x-4 border-l pl-6">
+            <li>
+              <button class="text-gray-600 hover:text-gray-900 text-2xl">
+                <ion-icon name="search-outline"></ion-icon>
+              </button>
+            </li>
+            <li>
+              <a href="#" class="text-gray-600 hover:text-gray-900 text-2xl">
+                <ion-icon name="person-outline"></ion-icon>
+              </a>
+            </li>
+            <li>
+              <button class="text-gray-600 hover:text-gray-900 text-2xl relative">
+                <ion-icon name="heart-outline"></ion-icon>
+                <data class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center"
+                  value="5">5</data>
+              </button>
+            </li>
+            <li>
+              <button class="text-gray-600 hover:text-gray-900 text-2xl relative">
+                <ion-icon name="bag-outline"></ion-icon>
+                <data class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center"
+                  value="4">4</data>
+              </button>
+            </li>
+          </ul>
+        </nav>
+
+      </div>
+    </div>
+
+    <!-- Mobile Nav Overlay -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden" data-overlay></div>
+  </header>
+
+
+
+
+
+  <main>
+    <article>
+
+      <!-- 
+        - #HERO
+      -->
+      <section class="relative bg-cover bg-center"
+        style="background-image: url('https://placehold.co/1600x700/EFEFEF/999999?text=Summer+Collection')">
+        <div class="container mx-auto px-4 h-[500px] md:h-[600px] lg:h-[700px] flex items-center">
+
+          <div class="max-w-xl text-left text-gray-800">
+            <h2 class="text-4xl md:text-6xl font-bold font-josefin leading-tight">
+              New Summer
+              <br>
+              <strong class="font-bold">Shoes Collection</strong>
+            </h2>
+
+            <p class="text-base md:text-lg my-6">
+              Competently expedite alternative benefits whereas leading-edge catalysts for change. Globally leverage
+              existing an
+              expanded array of leadership.
+            </p>
+
+            <a href="#"
+              class="inline-flex items-center gap-2 px-8 py-3 bg-gray-900 text-white font-semibold rounded-md shadow-lg hover:bg-gray-700 transition duration-300 font-josefin">
+              <span>Shop Now</span>
+              <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon>
+            </a>
+          </div>
+
+        </div>
+      </section>
+
+
+
+
+
+      <!-- 
+        - #COLLECTION
+      -->
+      <section class="py-12 md:py-24 bg-gray-50">
+        <div class="container mx-auto px-4">
+
+          <ul class="flex overflow-x-auto gap-4 lg:gap-8 has-scrollbar pb-4">
+
+            <li class="flex-shrink-0 w-full sm:w-80 lg:w-96">
+              <div class="relative h-96 bg-cover bg-center rounded-lg shadow-lg"
+                style="background-image: url('https://placehold.co/400x500/AAB/667?text=Men+Collections')">
+                <div class="absolute inset-0 bg-black bg-opacity-30 rounded-lg"></div>
+                <div class="absolute bottom-6 left-6 text-white">
+                  <h3 class="text-3xl font-bold font-josefin mb-2">Men Collections</h3>
+                  <a href="#"
+                    class="inline-flex items-center gap-2 font-medium text-white border-b-2 border-white pb-1 hover:border-opacity-75 transition">
+                    <span>Explore All</span>
+                    <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon>
+                  </a>
+                </div>
+              </div>
+            </li>
+
+            <li class="flex-shrink-0 w-full sm:w-80 lg:w-96">
+              <div class="relative h-96 bg-cover bg-center rounded-lg shadow-lg"
+                style="background-image: url('https://placehold.co/400x500/BAA/766?text=Women+Collections')">
+                <div class="absolute inset-0 bg-black bg-opacity-30 rounded-lg"></div>
+                <div class="absolute bottom-6 left-6 text-white">
+                  <h3 class="text-3xl font-bold font-josefin mb-2">Women Collections</h3>
+                  <a href="#"
+                    class="inline-flex items-center gap-2 font-medium text-white border-b-2 border-white pb-1 hover:border-opacity-75 transition">
+                    <span>Explore All</span>
+                    <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon>
+                  </a>
+                </div>
+              </div>
+            </li>
+
+            <li class="flex-shrink-0 w-full sm:w-80 lg:w-96">
+              <div class="relative h-96 bg-cover bg-center rounded-lg shadow-lg"
+                style="background-image: url('https://placehold.co/400x500/ABA/676?text=Sports+Collections')">
+                <div class="absolute inset-0 bg-black bg-opacity-30 rounded-lg"></div>
+                <div class="absolute bottom-6 left-6 text-white">
+                  <h3 class="text-3xl font-bold font-josefin mb-2">Sports Collections</h3>
+                  <a href="#"
+                    class="inline-flex items-center gap-2 font-medium text-white border-b-2 border-white pb-1 hover:border-opacity-75 transition">
+                    <span>Explore All</span>
+                    <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon>
+                  </a>
+                </div>
+              </div>
+            </li>
+
+          </ul>
+
+        </div>
+      </section>
+
+
+
+
+
+      <!-- 
+        - #PRODUCT
+      -->
+      <section class="py-12 md:py-24">
+        <div class="container mx-auto px-4">
+
+          <h2 class="text-3xl md:text-4xl font-bold text-center mb-8 font-josefin">Bestsellers Products</h2>
+
+          <ul class="flex flex-wrap justify-center gap-2 md:gap-4 mb-10">
+            <li><button class="px-5 py-2 rounded-md font-medium text-white bg-gray-900 transition">All</button></li>
+            <li><button class="px-5 py-2 rounded-md font-medium text-gray-600 hover:bg-gray-100 transition">Nike</button></li>
+            <li><button class="px-5 py-2 rounded-md font-medium text-gray-600 hover:bg-gray-100 transition">Adidas</button></li>
+            <li><button class="px-5 py-2 rounded-md font-medium text-gray-600 hover:bg-gray-100 transition">Puma</button></li>
+            <li><button class="px-5 py-2 rounded-md font-medium text-gray-600 hover:bg-gray-100 transition">Bata</button></li>
+            <li><button class="px-5 py-2 rounded-md font-medium text-gray-600 hover:bg-gray-100 transition">Apex</button></li>
+          </ul>
+
+          <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+            <!-- Product 1 -->
+            <li class="product-item">
+              <div class="bg-white rounded-lg shadow-md overflow-hidden group transition duration-300 hover:shadow-xl">
+                <figure class="relative h-80 bg-gray-100 flex items-center justify-center overflow-hidden">
+                  <img src="https://placehold.co/312x350/F0F0F0/999999?text=Running+Sneaker" width="312" height="350" loading="lazy"
+                    alt="Running Sneaker Shoes" class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105">
+
+                  <div class="absolute top-3 left-3 bg-white text-gray-900 text-xs font-bold px-2 py-1 rounded-md">New</div>
+
+                  <div class="absolute top-4 right-4 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <button class="card-action-btn bg-white w-10 h-10 rounded-full flex items-center justify-center shadow-md hover:bg-red-500 hover:text-white transition" aria-labelledby="card-label-1">
+                      <ion-icon name="cart-outline"></ion-icon>
+                      <div class="card-action-tooltip" id="card-label-1">Add to Cart</div>
+                    </button>
+                    <button class="card-action-btn bg-white w-10 h-10 rounded-full flex items-center justify-center shadow-md hover:bg-red-500 hover:text-white transition" aria-labelledby="card-label-2">
+                      <ion-icon name="heart-outline"></ion-icon>
+                      <div class="card-action-tooltip" id="card-label-2">Add to Wishlist</div>
+                    </button>
+                    <button class="card-action-btn bg-white w-10 h-10 rounded-full flex items-center justify-center shadow-md hover:bg-red-500 hover:text-white transition" aria-labelledby="card-label-3">
+                      <ion-icon name="eye-outline"></ion-icon>
+                      <div class="card-action-tooltip" id="card-label-3">Quick View</div>
+                    </button>
+                    <button class="card-action-btn bg-white w-10 h-10 rounded-full flex items-center justify-center shadow-md hover:bg-red-500 hover:text-white transition" aria-labelledby="card-label-4">
+                      <ion-icon name="repeat-outline"></ion-icon>
+                      <div class="card-action-tooltip" id="card-label-4">Compare</div>
+                    </button>
+                  </div>
+                </figure>
+
+                <div class="p-4 text-center">
+                  <div class="text-sm text-gray-500 mb-1">
+                    <a href="#" class="hover:text-gray-900">Men</a> /
+                    <a href="#" class="hover:text-gray-900">Women</a>
+                  </div>
+                  <h3 class="text-lg font-semibold font-josefin mb-2">
+                    <a href="#" class="hover:text-red-500 transition">Running Sneaker Shoes</a>
+                  </h3>
+                  <data class="text-lg font-bold text-red-500" value="180.85">$180.85</data>
+                </div>
+              </div>
+            </li>
+
+            <!-- Product 2 -->
+            <li class="product-item">
+              <div class="bg-white rounded-lg shadow-md overflow-hidden group transition duration-300 hover:shadow-xl">
+                <figure class="relative h-80 bg-gray-100 flex items-center justify-center overflow-hidden">
+                  <img src="https://placehold.co/312x350/F0F0F0/999999?text=Leather+Slipper" width="312" height="350" loading="lazy"
+                    alt="Leather Mens Slipper" class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105">
+
+                  <div class="absolute top-4 right-4 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <button class="card-action-btn bg-white w-10 h-10 rounded-full flex items-center justify-center shadow-md hover:bg-red-500 hover:text-white transition" aria-labelledby="card-label-1-2">
+                      <ion-icon name="cart-outline"></ion-icon>
+                      <div class="card-action-tooltip" id="card-label-1-2">Add to Cart</div>
+                    </button>
+                    <!-- ... other buttons ... -->
+                  </div>
+                </figure>
+
+                <div class="p-4 text-center">
+                  <div class="text-sm text-gray-500 mb-1">
+                    <a href="#" class="hover:text-gray-900">Men</a> /
+                    <a href="#" class="hover:text-gray-900">Sports</a>
+                  </div>
+                  <h3 class="text-lg font-semibold font-josefin mb-2">
+                    <a href="#" class="hover:text-red-500 transition">Leather Mens Slipper</a>
+                  </h3>
+                  <data class="text-lg font-bold text-red-500" value="190.85">$190.85</data>
+                </div>
+              </div>
+            </li>
+
+            <!-- Product 3 -->
+            <li class="product-item">
+              <div class="bg-white rounded-lg shadow-md overflow-hidden group transition duration-300 hover:shadow-xl">
+                <figure class="relative h-80 bg-gray-100 flex items-center justify-center overflow-hidden">
+                  <img src="https://placehold.co/312x350/F0F0F0/999999?text=Fabric+Shoe" width="312" height="350" loading="lazy"
+                    alt="Simple Fabric Shoe" class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105">
+                  <div class="absolute top-3 left-3 bg-white text-gray-900 text-xs font-bold px-2 py-1 rounded-md">New</div>
+                  <div class="absolute top-4 right-4 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <button class="card-action-btn bg-white w-10 h-10 rounded-full flex items-center justify-center shadow-md hover:bg-red-500 hover:text-white transition" aria-labelledby="card-label-1-3">
+                      <ion-icon name="cart-outline"></ion-icon>
+                      <div class="card-action-tooltip" id="card-label-1-3">Add to Cart</div>
+                    </button>
+                    <!-- ... other buttons ... -->
+                  </div>
+                </figure>
+
+                <div class="p-4 text-center">
+                  <div class="text-sm text-gray-500 mb-1">
+                    <a href="#" class="hover:text-gray-900">Men</a> /
+                    <a href="#" class="hover:text-gray-900">Women</a>
+                  </div>
+                  <h3 class="text-lg font-semibold font-josefin mb-2">
+                    <a href="#" class="hover:text-red-500 transition">Simple Fabric Shoe</a>
+                  </h3>
+                  <data class="text-lg font-bold text-red-500" value="160.85">$160.85</data>
+                </div>
+              </div>
+            </li>
+
+            <!-- Product 4 -->
+            <li class="product-item">
+              <div class="bg-white rounded-lg shadow-md overflow-hidden group transition duration-300 hover:shadow-xl">
+                <figure class="relative h-80 bg-gray-100 flex items-center justify-center overflow-hidden">
+                  <img src="https://placehold.co/312x350/F0F0F0/999999?text=Air+Jordan+7" width="312" height="350" loading="lazy"
+                    alt="Air Jordan 7 Retro" class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105">
+                  <div class="absolute top-3 left-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-md">-25%</div>
+                  <div class="absolute top-4 right-4 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <button class="card-action-btn bg-white w-10 h-10 rounded-full flex items-center justify-center shadow-md hover:bg-red-500 hover:text-white transition" aria-labelledby="card-label-1-4">
+                      <ion-icon name="cart-outline"></ion-icon>
+                      <div class="card-action-tooltip" id="card-label-1-4">Add to Cart</div>
+                    </button>
+                    <!-- ... other buttons ... -->
+                  </div>
+                </figure>
+
+                <div class="p-4 text-center">
+                  <div class="text-sm text-gray-500 mb-1">
+                    <a href="#" class="hover:text-gray-900">Men</a> /
+                    <a href="#" class="hover:text-gray-900">Sports</a>
+                  </div>
+                  <h3 class="text-lg font-semibold font-josefin mb-2">
+                    <a href="#" class="hover:text-red-500 transition">Air Jordan 7 Retro</a>
+                  </h3>
+                  <data class="text-lg font-bold text-red-500" value="170.85">$170.85 <del
+                      class="text-gray-400 font-normal">$200.21</del></data>
+                </div>
+              </div>
+            </li>
+
+            <!-- Product 5 -->
+            <li class="product-item">
+              <div class="bg-white rounded-lg shadow-md overflow-hidden group transition duration-300 hover:shadow-xl">
+                <figure class="relative h-80 bg-gray-100 flex items-center justify-center overflow-hidden">
+                  <img src="https://placehold.co/312x350/F0F0F0/999999?text=Air+Max+270" width="312" height="350" loading="lazy"
+                    alt="Nike Air Max 270 SE" class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105">
+                  <div class="absolute top-3 left-3 bg-white text-gray-900 text-xs font-bold px-2 py-1 rounded-md">New</div>
+                  <div class="absolute top-4 right-4 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                     <button class="card-action-btn bg-white w-10 h-10 rounded-full flex items-center justify-center shadow-md hover:bg-red-500 hover:text-white transition" aria-labelledby="card-label-1-5">
+                      <ion-icon name="cart-outline"></ion-icon>
+                      <div class="card-action-tooltip" id="card-label-1-5">Add to Cart</div>
+                    </button>
+                    <!-- ... other buttons ... -->
+                  </div>
+                </figure>
+
+                <div class="p-4 text-center">
+                  <div class="text-sm text-gray-500 mb-1">
+                    <a href="#" class="hover:text-gray-900">Men</a> /
+                    <a href="#" class="hover:text-gray-900">Women</a>
+                  </div>
+                  <h3 class="text-lg font-semibold font-josefin mb-2">
+                    <a href="#" class="hover:text-red-500 transition">Nike Air Max 270 SE</a>
+                  </h3>
+                  <data class="text-lg font-bold text-red-500" value="120.85">$120.85</data>
+                </div>
+              </div>
+            </li>
+
+            <!-- Product 6 -->
+            <li class="product-item">
+              <div class="bg-white rounded-lg shadow-md overflow-hidden group transition duration-300 hover:shadow-xl">
+                <figure class="relative h-80 bg-gray-100 flex items-center justify-center overflow-hidden">
+                  <img src="https://placehold.co/312x350/F0F0F0/999999?text=Adidas+Sneakers" width="312" height="350" loading="lazy"
+                    alt="Adidas Sneakers Shoes" class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105">
+                  <div class="absolute top-4 right-4 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                     <button class="card-action-btn bg-white w-10 h-10 rounded-full flex items-center justify-center shadow-md hover:bg-red-500 hover:text-white transition" aria-labelledby="card-label-1-6">
+                      <ion-icon name="cart-outline"></ion-icon>
+                      <div class="card-action-tooltip" id="card-label-1-6">Add to Cart</div>
+                    </button>
+                    <!-- ... other buttons ... -->
+                  </div>
+                </figure>
+
+                <div class="p-4 text-center">
+                  <div class="text-sm text-gray-500 mb-1">
+                    <a href="#" class="hover:text-gray-900">Men</a> /
+                    <a href="#" class="hover:text-gray-900">Women</a>
+                  </div>
+                  <h3 class="text-lg font-semibold font-josefin mb-2">
+                    <a href="#" class="hover:text-red-500 transition">Adidas Sneakers Shoes</a>
+                  </h3>
+                  <data class="text-lg font-bold text-red-500" value="100.85">$100.85</data>
+                </div>
+              </div>
+            </li>
+
+            <!-- Product 7 -->
+            <li class="product-item">
+              <div class="bg-white rounded-lg shadow-md overflow-hidden group transition duration-300 hover:shadow-xl">
+                <figure class="relative h-80 bg-gray-100 flex items-center justify-center overflow-hidden">
+                  <img src="https://placehold.co/312x350/F0F0F0/999999?text=Basketball+Shoes" width="312" height="350" loading="lazy"
+                    alt="Nike Basketball shoes" class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105">
+                  <div class="absolute top-4 right-4 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                     <button class="card-action-btn bg-white w-10 h-10 rounded-full flex items-center justify-center shadow-md hover:bg-red-500 hover:text-white transition" aria-labelledby="card-label-1-7">
+                      <ion-icon name="cart-outline"></ion-icon>
+                      <div class="card-action-tooltip" id="card-label-1-7">Add to Cart</div>
+                    </button>
+                    <!-- ... other buttons ... -->
+                  </div>
+                </figure>
+
+                <div class="p-4 text-center">
+                  <div class="text-sm text-gray-500 mb-1">
+                    <a href="#" class="hover:text-gray-900">Men</a> /
+                    <a href="#" class="hover:text-gray-900">Sports</a>
+                  </div>
+                  <h3 class="text-lg font-semibold font-josefin mb-2">
+                    <a href="#" class="hover:text-red-500 transition">Nike Basketball shoes</a>
+                  </h3>
+                  <data class="text-lg font-bold text-red-500" value="120.85">$120.85</data>
+                </div>
+              </div>
+            </li>
+
+            <!-- Product 8 -->
+            <li class="product-item">
+              <div class="bg-white rounded-lg shadow-md overflow-hidden group transition duration-300 hover:shadow-xl">
+                <figure class="relative h-80 bg-gray-100 flex items-center justify-center overflow-hidden">
+                  <img src="https://placehold.co/312x350/F0F0F0/999999?text=Fabric+Shoe+2" width="312" height="350" loading="lazy"
+                    alt="Simple Fabric Shoe" class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105">
+                  <div class="absolute top-4 right-4 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                     <button class="card-action-btn bg-white w-10 h-10 rounded-full flex items-center justify-center shadow-md hover:bg-red-500 hover:text-white transition" aria-labelledby="card-label-1-8">
+                      <ion-icon name="cart-outline"></ion-icon>
+                      <div class="card-action-tooltip" id="card-label-1-8">Add to Cart</div>
+                    </button>
+                    <!-- ... other buttons ... -->
+                  </div>
+                </figure>
+
+                <div class="p-4 text-center">
+                  <div class="text-sm text-gray-500 mb-1">
+                    <a href="#" class="hover:text-gray-900">Men</a> /
+                    <a href="#" class="hover:text-gray-900">Women</a>
+                  </div>
+                  <h3 class="text-lg font-semibold font-josefin mb-2">
+                    <a href="#" class="hover:text-red-500 transition">Simple Fabric Shoe</a>
+                  </h3>
+                  <data class="text-lg font-bold text-red-500" value="100.85">$100.85</data>
+                </div>
+              </div>
+            </li>
+
+          </ul>
+
+        </div>
+      </section>
+
+
+
+
+
+      <!-- 
+        - #CTA
+      -->
+      <section class="py-12 md:py-24 bg-gray-50">
+        <div class="container mx-auto px-4">
+          <ul class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+
+            <li>
+              <div class="relative h-80 bg-cover bg-center rounded-lg shadow-lg flex items-center p-8"
+                style="background-image: url('https://placehold.co/600x400/DAB/987?text=Adidas+Sale')">
+                <div class="absolute inset-0 bg-black bg-opacity-30 rounded-lg"></div>
+                <div class="relative z-10 text-white">
+                  <p class="text-lg font-medium mb-1">Adidas Shoes</p>
+                  <h3 class="text-3xl lg:text-4xl font-bold font-josefin mb-4 leading-tight">The Summer Sale
+                    <br>Off 50%
+                  </h3>
+                  <a href="#"
+                    class="inline-flex items-center gap-2 font-semibold text-white border-b-2 border-white pb-1 hover:border-opacity-75 transition">
+                    <span>Shop Now</span>
+                    <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon>
+                  </a>
+                </div>
+              </div>
+            </li>
+
+            <li>
+              <div class="relative h-80 bg-cover bg-center rounded-lg shadow-lg flex items-center p-8"
+                style="background-image: url('https://placehold.co/600x400/ABD/789?text=Nike+Sporty')">
+                <div class="absolute inset-0 bg-black bg-opacity-30 rounded-lg"></div>
+                <div class="relative z-10 text-white">
+                  <p class="text-lg font-medium mb-1">Nike Shoes</p>
+                  <h3 class="text-3xl lg:text-4xl font-bold font-josefin mb-4 leading-tight">Makes Yourself
+                    <br>Keep Sporty
+                  </h3>
+                  <a href="#"
+                    class="inline-flex items-center gap-2 font-semibold text-white border-b-2 border-white pb-1 hover:border-opacity-75 transition">
+                    <span>Shop Now</span>
+                    <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon>
+                  </a>
+                </div>
+              </div>
+            </li>
+
+          </ul>
+        </div>
+      </section>
+
+
+
+
+
+      <!-- 
+        - #SPECIAL
+      -->
+      <section class="py-12 md:py-24">
+        <div class="container mx-auto px-4">
+          <div class="flex flex-col lg:flex-row gap-8">
+
+            <div class="lg:w-1/3 relative h-96 lg:h-auto bg-cover bg-center rounded-lg shadow-lg p-8 flex flex-col justify-end"
+              style="background-image: url('https://placehold.co/500x600/ABC/678?text=New+Trend')">
+              <div class="absolute inset-0 bg-black bg-opacity-30 rounded-lg"></div>
+              <div class="relative z-10 text-white">
+                <h2 class="text-3xl font-bold font-josefin mb-4">New Trend Edition</h2>
+                <a href="#"
+                  class="inline-flex items-center gap-2 font-semibold text-white border-b-2 border-white pb-1 hover:border-opacity-75 transition">
+                  <span>Explore All</span>
+                  <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon>
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:w-2/3">
+              <h2 class="text-3xl md:text-4xl font-bold mb-6 font-josefin flex items-center gap-4">
+                <span class="text-gray-900">Nike Special</span>
+                <span class="flex-grow h-px bg-gray-200"></span>
+              </h2>
+
+              <ul class="flex overflow-x-auto gap-6 has-scrollbar pb-4">
+
+                <!-- Special Product 1 -->
+                <li class="flex-shrink-0 w-72">
+                  <div class="bg-white rounded-lg shadow-md overflow-hidden group transition duration-300 hover:shadow-xl">
+                    <figure class="relative h-72 bg-gray-100 flex items-center justify-center overflow-hidden">
+                      <img src="https://placehold.co/312x350/F0F0F0/999999?text=Running+Sneaker" width="312" height="350" loading="lazy"
+                        alt="Running Sneaker Shoes" class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105">
+                      <div class="absolute top-3 left-3 bg-white text-gray-900 text-xs font-bold px-2 py-1 rounded-md">New</div>
+                      <div class="absolute top-4 right-4 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                         <button class="card-action-btn bg-white w-10 h-10 rounded-full flex items-center justify-center shadow-md hover:bg-red-500 hover:text-white transition" aria-labelledby="card-label-1-s1">
+                          <ion-icon name="cart-outline"></ion-icon>
+                          <div class="card-action-tooltip" id="card-label-1-s1">Add to Cart</div>
+                        </button>
+                        <!-- ... other buttons ... -->
+                      </div>
+                    </figure>
+                    <div class="p-4 text-center">
+                      <div class="text-sm text-gray-500 mb-1">Men / Women</div>
+                      <h3 class="text-lg font-semibold font-josefin mb-2">
+                        <a href="#" class="hover:text-red-500 transition">Running Sneaker Shoes</a>
+                      </h3>
+                      <data class="text-lg font-bold text-red-500" value="180.85">$180.85</data>
+                    </div>
+                  </div>
+                </li>
+
+                <!-- Special Product 2 -->
+                <li class="flex-shrink-0 w-72">
+                  <div class="bg-white rounded-lg shadow-md overflow-hidden group transition duration-300 hover:shadow-xl">
+                    <figure class="relative h-72 bg-gray-100 flex items-center justify-center overflow-hidden">
+                      <img src="https://placehold.co/312x350/F0F0F0/999999?text=Leather+Slipper" width="312" height="350" loading="lazy"
+                        alt="Leather Mens Slipper" class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105">
+                      <div class="absolute top-4 right-4 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                         <button class="card-action-btn bg-white w-10 h-10 rounded-full flex items-center justify-center shadow-md hover:bg-red-500 hover:text-white transition" aria-labelledby="card-label-1-s2">
+                          <ion-icon name="cart-outline"></ion-icon>
+                          <div class="card-action-tooltip" id="card-label-1-s2">Add to Cart</div>
+                        </button>
+                        <!-- ... other buttons ... -->
+                      </div>
+                    </figure>
+                    <div class="p-4 text-center">
+                      <div class="text-sm text-gray-500 mb-1">Men / Sports</div>
+                      <h3 class="text-lg font-semibold font-josefin mb-2">
+                        <a href="#" class="hover:text-red-500 transition">Leather Mens Slipper</a>
+                      </h3>
+                      <data class="text-lg font-bold text-red-500" value="190.85">$190.85</data>
+                    </div>
+                  </div>
+                </li>
+
+                <!-- Special Product 3 -->
+                <li class="flex-shrink-0 w-72">
+                  <div class="bg-white rounded-lg shadow-md overflow-hidden group transition duration-300 hover:shadow-xl">
+                    <figure class="relative h-72 bg-gray-100 flex items-center justify-center overflow-hidden">
+                      <img src="https://placehold.co/312x350/F0F0F0/999999?text=Fabric+Shoe" width="312" height="350" loading="lazy"
+                        alt="Simple Fabric Shoe" class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105">
+                      <div class="absolute top-3 left-3 bg-white text-gray-900 text-xs font-bold px-2 py-1 rounded-md">New</div>
+                      <div class="absolute top-4 right-4 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                         <button class="card-action-btn bg-white w-10 h-10 rounded-full flex items-center justify-center shadow-md hover:bg-red-500 hover:text-white transition" aria-labelledby="card-label-1-s3">
+                          <ion-icon name="cart-outline"></ion-icon>
+                          <div class="card-action-tooltip" id="card-label-1-s3">Add to Cart</div>
+                        </button>
+                        <!-- ... other buttons ... -->
+                      </div>
+                    </figure>
+                    <div class="p-4 text-center">
+                      <div class="text-sm text-gray-500 mb-1">Men / Women</div>
+                      <h3 class="text-lg font-semibold font-josefin mb-2">
+                        <a href="#" class="hover:text-red-500 transition">Simple Fabric Shoe</a>
+                      </h3>
+                      <data class="text-lg font-bold text-red-500" value="160.85">$160.85</data>
+                    </div>
+                  </div>
+                </li>
+
+                <!-- Special Product 4 -->
+                <li class="flex-shrink-0 w-72">
+                  <div class="bg-white rounded-lg shadow-md overflow-hidden group transition duration-300 hover:shadow-xl">
+                    <figure class="relative h-72 bg-gray-100 flex items-center justify-center overflow-hidden">
+                      <img src="https://placehold.co/312x350/F0F0F0/999999?text=Air+Jordan+7" width="312" height="350" loading="lazy"
+                        alt="Air Jordan 7 Retro " class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105">
+                      <div class="absolute top-3 left-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-md">-25%</div>
+                      <div class="absolute top-4 right-4 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                         <button class="card-action-btn bg-white w-10 h-10 rounded-full flex items-center justify-center shadow-md hover:bg-red-500 hover:text-white transition" aria-labelledby="card-label-1-s4">
+                          <ion-icon name="cart-outline"></ion-icon>
+                          <div class="card-action-tooltip" id="card-label-1-s4">Add to Cart</div>
+                        </button>
+                        <!-- ... other buttons ... -->
+                      </div>
+                    </figure>
+                    <div class="p-4 text-center">
+                      <div class="text-sm text-gray-500 mb-1">Men / Sports</div>
+                      <h3 class="text-lg font-semibold font-josefin mb-2">
+                        <a href="#" class="hover:text-red-500 transition">Air Jordan 7 Retro </a>
+                      </h3>
+                      <data class="text-lg font-bold text-red-500" value="170.85">$170.85 <del
+                          class="text-gray-400 font-normal">$200.21</del></data>
+                    </div>
+                  </div>
+                </li>
+
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+
+
+
+
+      <!-- 
+        - #SERVICE
+      -->
+      <section class="py-12 md:py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+          <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+            <li class="service-item">
+              <div class="flex items-center gap-4 p-5 bg-white rounded-lg shadow">
+                <div class="flex-shrink-0">
+                  <img src="https://placehold.co/53x35/999999/FFFFFF?text=Icon" width="53" height="28" loading="lazy" alt="Service icon" class="h-9 w-auto">
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold font-josefin">Free Shipping</h3>
+                  <p class="text-sm text-gray-500">All orders over <span class="font-medium text-gray-800">$150</span>
+                  </p>
+                </div>
+              </div>
+            </li>
+
+            <li class="service-item">
+              <div class="flex items-center gap-4 p-5 bg-white rounded-lg shadow">
+                <div class="flex-shrink-0">
+                  <img src="https://placehold.co/43x35/999999/FFFFFF?text=Icon" width="43" height="35" loading="lazy" alt="Service icon" class="h-9 w-auto">
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold font-josefin">Quick Payment</h3>
+                  <p class="text-sm text-gray-500">100% secure payment</p>
+                </div>
+              </div>
+            </li>
+
+            <li class="service-item">
+              <div class="flex items-center gap-4 p-5 bg-white rounded-lg shadow">
+                <div class="flex-shrink-0">
+                  <img src="https://placehold.co/40x40/999999/FFFFFF?text=Icon" width="40" height="40" loading="lazy" alt="Service icon" class="h-9 w-auto">
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold font-josefin">Free Returns</h3>
+                  <p class="text-sm text-gray-500">Money back in 30 days</p>
+                </div>
+              </div>
+            </li>
+
+            <li class="service-item">
+              <div class="flex items-center gap-4 p-5 bg-white rounded-lg shadow">
+                <div class="flex-shrink-0">
+                  <img src="https://placehold.co/40x40/999999/FFFFFF?text=Icon" width="40" height="40" loading="lazy" alt="Service icon" class="h-9 w-auto">
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold font-josefin">24/7 Support</h3>
+                  <p class="text-sm text-gray-500">Get Quick Support</p>
+                </div>
+              </div>
+            </li>
+
+          </ul>
+        </div>
+      </section>
+
+
+
+
+
+      <!-- 
+        - #INSTA POST
+      -->
+      <section class="py-12 md:py-24">
+        <ul class="flex overflow-x-auto has-scrollbar">
+          <li class="flex-shrink-0 w-40 h-40 md:w-52 md:h-52 group relative">
+            <img src="https://placehold.co/200x200/EAEAEA/999999?text=Insta+1" loading="lazy" alt="Instagram post"
+              class="w-full h-full object-cover">
+            <a href="#" class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center text-white text-4xl opacity-0 group-hover:opacity-100 transition-opacity">
+              <ion-icon name="logo-instagram"></ion-icon>
+            </a>
+          </li>
+          <li class="flex-shrink-0 w-40 h-40 md:w-52 md:h-52 group relative">
+            <img src="https://placehold.co/200x200/EAEAEA/999999?text=Insta+2" loading="lazy" alt="Instagram post"
+              class="w-full h-full object-cover">
+            <a href="#" class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center text-white text-4xl opacity-0 group-hover:opacity-100 transition-opacity">
+              <ion-icon name="logo-instagram"></ion-icon>
+            </a>
+          </li>
+          <li class="flex-shrink-0 w-40 h-40 md:w-52 md:h-52 group relative">
+            <img src="https://placehold.co/200x200/EAEAEA/999999?text=Insta+3" loading="lazy" alt="Instagram post"
+              class="w-full h-full object-cover">
+            <a href="#" class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center text-white text-4xl opacity-0 group-hover:opacity-100 transition-opacity">
+              <ion-icon name="logo-instagram"></ion-icon>
+            </a>
+          </li>
+          <li class="flex-shrink-0 w-40 h-40 md:w-52 md:h-52 group relative">
+            <img src="https://placehold.co/200x200/EAEAEA/999999?text=Insta+4" loading="lazy" alt="Instagram post"
+              class="w-full h-full object-cover">
+            <a href="#" class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center text-white text-4xl opacity-0 group-hover:opacity-100 transition-opacity">
+              <ion-icon name="logo-instagram"></ion-icon>
+            </a>
+          </li>
+          <li class="flex-shrink-0 w-40 h-40 md:w-52 md:h-52 group relative">
+            <img src="https://placehold.co/200x200/EAEAEA/999999?text=Insta+5" loading="lazy" alt="Instagram post"
+              class="w-full h-full object-cover">
+            <a href="#" class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center text-white text-4xl opacity-0 group-hover:opacity-100 transition-opacity">
+              <ion-icon name="logo-instagram"></ion-icon>
+            </a>
+          </li>
+          <li class="flex-shrink-0 w-40 h-40 md:w-52 md:h-52 group relative">
+            <img src="https://placehold.co/200x200/EAEAEA/999999?text=Insta+6" loading="lazy" alt="Instagram post"
+              class="w-full h-full object-cover">
+            <a href="#" class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center text-white text-4xl opacity-0 group-hover:opacity-100 transition-opacity">
+              <ion-icon name="logo-instagram"></ion-icon>
+            </a>
+          </li>
+          <li class="flex-shrink-0 w-40 h-40 md:w-52 md:h-52 group relative">
+            <img src="https://placehold.co/200x200/EAEAEA/999999?text=Insta+7" loading="lazy" alt="Instagram post"
+              class="w-full h-full object-cover">
+            <a href="#" class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center text-white text-4xl opacity-0 group-hover:opacity-100 transition-opacity">
+              <ion-icon name="logo-instagram"></ion-icon>
+            </a>
+          </li>
+           <li class="flex-shrink-0 w-40 h-40 md:w-52 md:h-52 group relative">
+            <img src="https://placehold.co/200x200/EAEAEA/999999?text=Insta+8" loading="lazy" alt="Instagram post"
+              class="w-full h-full object-cover">
+            <a href="#" class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center text-white text-4xl opacity-0 group-hover:opacity-100 transition-opacity">
+              <ion-icon name="logo-instagram"></ion-icon>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+    </article>
+  </main>
+
+
+
+
+
+  <!-- 
+    - #FOOTER
+  -->
+  <footer class="bg-gray-900 text-gray-400">
+
+    <div class="footer-top py-12 md:py-24">
+      <div class="container mx-auto px-4">
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+
+          <!-- Footer Brand -->
+          <div class="md:col-span-2 lg:col-span-1">
+            <a href="#" class="logo text-3xl font-bold text-white mb-4 block font-josefin">
+              UrbanCart
+            </a>
+            <p class="mb-4">
+              2751 S Parker Rd, Aurora, CO 80014, United States
+            </p>
+            <ul class="flex space-x-4">
+              <li><a href="#" class="text-gray-400 hover:text-white text-2xl transition"><ion-icon name="logo-facebook"></ion-icon></a></li>
+              <li><a href="#" class="text-gray-400 hover:text-white text-2xl transition"><ion-icon name="logo-twitter"></ion-icon></a></li>
+              <li><a href="#" class="text-gray-400 hover:text-white text-2xl transition"><ion-icon name="logo-pinterest"></ion-icon></a></li>
+              <li><a href="#" class="text-gray-400 hover:text-white text-2xl transition"><ion-icon name="logo-linkedin"></ion-icon></a></li>
+            </ul>
+          </div>
+
+          <!-- My Account -->
+          <div>
+            <p class="footer-list-title text-xl font-semibold text-white mb-4 font-josefin">My Account</p>
+            <ul class="space-y-2">
+              <li><a href="#" class="flex items-center gap-2 hover:text-white transition"><ion-icon name="chevron-forward-outline"></ion-icon><span>My Account</span></a></li>
+              <li><a href="#" class="flex items-center gap-2 hover:text-white transition"><ion-icon name="chevron-forward-outline"></ion-icon><span>View Cart</span></a></li>
+              <li><a href="#" class="flex items-center gap-2 hover:text-white transition"><ion-icon name="chevron-forward-outline"></ion-icon><span>Wishlist</span></a></li>
+              <li><a href="#" class="flex items-center gap-2 hover:text-white transition"><ion-icon name="chevron-forward-outline"></ion-icon><span>Compare</span></a></li>
+              <li><a href="#" class="flex items-center gap-2 hover:text-white transition"><ion-icon name="chevron-forward-outline"></ion-icon><span>New Products</span></a></li>
+            </ul>
+          </div>
+
+          <!-- Opening Time -->
+          <div>
+            <p class="footer-list-title text-xl font-semibold text-white mb-4 font-josefin">Opening Time</p>
+            <table class="w-full text-left">
+              <tbody>
+                <tr class="border-b border-gray-700"><th class="py-1 pr-4 font-normal" scope="row">Mon - Tue:</th><td class="py-1">8AM - 10PM</td></tr>
+                <tr class="border-b border-gray-700"><th class="py-1 pr-4 font-normal" scope="row">Wed:</th><td class="py-1">8AM - 7PM</td></tr>
+                <tr class="border-b border-gray-700"><th class="py-1 pr-4 font-normal" scope="row">Fri:</th><td class="py-1">7AM - 12PM</td></tr>
+                <tr class="border-b border-gray-700"><th class="py-1 pr-4 font-normal" scope="row">Sat:</th><td class="py-1">9AM - 8PM</td></tr>
+                <tr><th class="py-1 pr-4 font-normal" scope="row">Sun:</th><td class="py-1">Closed</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Newsletter -->
+          <div>
+            <p class="footer-list-title text-xl font-semibold text-white mb-4 font-josefin">Newsletter</p>
+            <p class="newsletter-text mb-4">
+              Authoritatively morph 24/7 potentialities with error-free partnerships.
+            </p>
+            <form action="" class="newsletter-form">
+              <label for="newsletter-email" class="sr-only">Email Address</label>
+              <input type="email" name="email" id="newsletter-email" required placeholder="Email Address"
+                class="w-full px-4 py-3 rounded-md bg-gray-800 border border-gray-700 text-white focus:outline-none focus:border-red-500 mb-2">
+              <button type="submit"
+                class="w-full px-6 py-3 bg-red-600 text-white font-semibold rounded-md shadow hover:bg-red-700 transition duration-300 font-josefin">Subscribe</button>
+            </form>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom bg-gray-900 border-t border-gray-700 py-6">
+      <div class="container mx-auto px-4">
+        <p class="copyright text-center text-sm">
+          &copy; 2024 <a href="#" class="copyright-link font-medium text-white hover:text-red-500">UrbanCart</a>. All
+          Rights Reserved
+        </T>
+      </div>
+    </div>
+
+  </footer>
+
+
+
+
+
+  <!-- 
+    - #GO TO TOP
+  -->
+  <a href="#top"
+    class="go-top-btn fixed bottom-4 right-4 bg-red-600 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg text-2xl opacity-0 invisible transition-all duration-300 z-30 hover:bg-red-700"
+    data-go-top>
+    <ion-icon name="arrow-up-outline"></ion-icon>
+  </a>
+
+
+  <!-- 
+    - ionicon link
+  -->
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+  <!-- 
+    - custom js
+  -->
+  <script>
+    'use strict';
+
+    // Mobile Navbar Toggle
+    const navbar = document.querySelector("[data-navbar]");
+    const navOpenBtn = document.querySelector("[data-nav-open-btn]");
+    const navCloseBtn = document.querySelector("[data-nav-close-btn]");
+    const overlay = document.querySelector("[data-overlay]");
+
+    const toggleNavbar = () => {
+      navbar.classList.toggle("-translate-x-full"); // Toggles the mobile menu
+      overlay.classList.toggle("hidden"); // Toggles the overlay
+      document.body.classList.toggle("overflow-hidden"); // Prevents scrolling when menu is open
+    }
+
+    if (navOpenBtn) {
+      navOpenBtn.addEventListener("click", toggleNavbar);
+    }
+    if (navCloseBtn) {
+      navCloseBtn.addEventListener("click", toggleNavbar);
+    }
+    if (overlay) {
+      overlay.addEventListener("click", toggleNavbar);
+    }
+
+
+    // Go to Top Button
+    const goTopBtn = document.querySelector("[data-go-top]");
+
+    const handleGoTopButton = () => {
+      if (window.scrollY >= 200) {
+        goTopBtn.classList.remove("opacity-0", "invisible");
+        goTopBtn.classList.add("opacity-100", "visible");
+      } else {
+        goTopBtn.classList.remove("opacity-100", "visible");
+        goTopBtn.classList.add("opacity-0", "invisible");
+      }
+    }
+
+    if (goTopBtn) {
+      window.addEventListener("scroll", handleGoTopButton);
+    }
+
+  </script>
+
+</body>
+
+</html>
